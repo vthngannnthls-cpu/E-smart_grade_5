@@ -1,0 +1,5 @@
+﻿ENGLISH GARDEN 5 V29
+Nếu đang dùng V28: giải nén gói cập nhật, tải đè các tệp JS lên thư mục gốc GitHub, tải index.html sau cùng. Không xóa tệp cũ hoặc MP3. Không cần sửa Apps Script.
+Nếu cài đầy đủ: giải nén gói đầy đủ, tải tất cả các tệp bên trong lên cùng thư mục gốc, chia thành các đợt nhỏ, index.html sau cùng. Không tải ZIP nguyên khối lên GitHub.
+Tải lại trang bằng Ctrl+F5.
+Xem báo cáo đối chiếu riêng để biết các nhóm chưa có MP3 và 3 câu nghe còn chờ xác nhận.
