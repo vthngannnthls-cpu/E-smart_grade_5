@@ -553,6 +553,50 @@ body{background:linear-gradient(180deg,#e4f5ff,#f2fae7 420px,#f5faf2)!important;
 #app .eg31-panel{max-width:1160px;margin:12px auto;padding:16px 18px!important}#app .eg31-panel .eg30-listen-head{margin-bottom:14px!important;align-items:center}#app .eg31-panel .eg30-listen-head h2{margin:0 0 4px!important;font-size:clamp(24px,3vw,32px)!important}#app .eg31-panel .eg30-listen-head p{margin:0;font-size:14px}#app .eg31-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}#app .eg31-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px;min-width:0;min-height:155px;padding:13px 12px;border:1px solid #c7dfc6;border-radius:17px;background:linear-gradient(140deg,#fff,#eff8ea);color:#1c5344;box-shadow:0 3px 0 #d8e8cf;white-space:normal;cursor:pointer}#app .eg31-card:nth-child(5n+2){background:linear-gradient(145deg,#fff,#e7f4ff);border-color:#bfd8e5}#app .eg31-card:nth-child(5n+3){background:linear-gradient(145deg,#fff,#fff1ed);border-color:#edd0c9}#app .eg31-card:nth-child(5n+4){background:linear-gradient(145deg,#fff,#fff5d9);border-color:#e8d9ab}#app .eg31-card:nth-child(5n+5){background:linear-gradient(145deg,#fff,#f1edff);border-color:#d6c9ed}#app .eg31-card:hover{transform:translateY(-2px);border-color:#78b77d}#app .eg31-card-top,#app .eg31-card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}#app .eg31-kind-icon{display:grid;place-items:center;background:#fff;border-radius:11px;width:34px;height:34px;font-size:20px;border:1px solid #d5e7d2}#app .eg31-track{font-size:12px;font-weight:700;border:1px solid #c5ddc8;border-radius:999px;background:#e5f6e8;padding:4px 8px;color:#24623c}#app .eg31-track.made{background:#f5f3ff;border-color:#d9d2f2;color:#675391}#app .eg31-card small{font-size:12px;color:#507461;font-weight:700}#app .eg31-card strong{font-size:16px;line-height:1.35;overflow-wrap:anywhere;flex:1}#app .eg31-card-foot{font-size:12px;color:#3e755d;font-weight:700}#app .eg31-extra-title{font-size:20px;margin:20px 0 10px}#app .eg31-note{font-size:13px;color:#506b60;margin-top:14px;padding:10px;border-radius:10px;background:#f6faf4}#app .eg31-pending{font-size:12px;color:#946127}#app .eg31-player{max-width:100%;padding:10px 13px!important;margin:8px 0 12px!important;gap:7px!important}#app .eg31-player audio{max-width:640px;width:100%}#app .eg31-player .row{gap:10px;align-items:center}#app .eg31-player small{font-size:13px;line-height:1.5}#app .eg31-card:focus-visible{outline:3px solid #4d9a73;outline-offset:2px}@media(max-width:520px){#app .eg31-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#app .eg31-card{padding:10px 8px;min-height:151px}#app .eg31-card strong{font-size:14px}#app .eg31-track{font-size:10px;padding:3px 5px}#app .eg31-panel{padding:10px!important}#app .eg31-card-foot{font-size:11px}}@media(max-width:350px){#app .eg31-grid{grid-template-columns:1fr}}
 </style>
 <style>#app .eg32-correct-key{font-size:.92em;font-weight:600;margin-top:3px;overflow-wrap:anywhere}#app .native-submit #native-summary small{display:inline;font-size:.92em;color:#315f50}</style>
+<style id="eg33-listening-style">
+#app .eg33-audio{position:sticky!important;top:var(--eg33-header-height,74px);z-index:8;box-shadow:0 3px 12px #1d6a6230;background:#edf8f6!important;border:1px solid #a7d6cf!important;gap:7px!important;margin-bottom:9px!important;align-items:center!important}
+#app .eg33-audio .eg33-play{font-size:13px!important;white-space:nowrap;padding:8px 12px!important}
+#app .eg33-audio-state{font-size:12px;color:#2e695a;font-weight:700;white-space:normal}
+#app .eg33-audio-state.error{color:#a23d2d;font-weight:800}
+#app .eg33-audio small{line-height:1.3!important;margin:0!important}
+#app .eg33-board{background:#fff;border:1px solid #cce4d8;border-radius:16px;padding:14px;margin:10px 0 16px;color:#235344}
+#app .eg33-board-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:9px}
+#app .eg33-board-title strong{font-size:20px;font-weight:850;color:#195948}
+#app .eg33-board-title small{font-size:13px;color:#57776b;line-height:1.4}
+#app .eg33-board-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f2f8ec;border-radius:9px;padding:6px 10px;margin-bottom:12px;font-size:13px}
+#app .eg33-board-toolbar .eg33-clear{font-size:12px!important;padding:5px 10px!important;min-height:30px!important}
+#app .eg33-col-labels,#app .eg33-pairs{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);gap:0}
+#app .eg33-col-labels{font-size:13px;color:#607c70;padding:0 4px 7px}
+#app .eg33-col-labels b:last-child{grid-column:3}
+#app .eg33-pairs{position:relative;align-items:stretch;min-width:0}
+#app .eg33-left-col,#app .eg33-right-col{display:flex;flex-direction:column;gap:9px;justify-content:space-between;min-width:0;position:relative;z-index:2}
+#app .eg33-right-col{grid-column:3;justify-content:space-around}
+#app .eg33-lines{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+#app .eg33-left-wrap{min-width:0;display:flex;flex-direction:column;gap:3px}
+#app .eg33-match-left,#app .eg33-match-right{box-sizing:border-box;display:flex!important;align-items:center!important;text-align:left!important;gap:10px;width:100%;min-width:0;min-height:64px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.4!important;border-radius:13px!important;border:1px solid #c1ddd3!important;background:linear-gradient(130deg,#e9f7fa,#f9fffb)!important;padding:10px 11px!important;color:#214e43!important;box-shadow:0 2px 0 #dbe9dd!important;font-size:16px!important;font-weight:650!important;cursor:pointer}
+#app .eg33-left-wrap:nth-child(3n+2) .eg33-match-left{background:linear-gradient(130deg,#fff0f5,#fff9fa)!important;border-color:#ebc9d8!important}
+#app .eg33-left-wrap:nth-child(3n+3) .eg33-match-left{background:linear-gradient(130deg,#f0f6df,#fbfff4)!important;border-color:#cfe1b6!important}
+#app .eg33-match-right{background:linear-gradient(135deg,#fff7e9,#fffdf6)!important;border-color:#eddbba!important;min-height:55px!important}
+#app .eg33-num,#app .eg33-letter{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:#d9efe7;color:#1b725b;font-weight:850;font-size:15px}
+#app .eg33-letter{background:#f5e3bf;color:#795723}
+#app .eg33-left-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#app .eg33-left-copy strong,#app .eg33-match-right strong{font-size:16px!important;font-weight:800!important;min-width:0;line-height:1.35!important;overflow-wrap:anywhere}
+#app .eg33-left-copy strong:empty{display:none}
+#app .eg33-left-answer{color:#6a8177;font-weight:500;font-size:12px!important;line-height:1.25;overflow-wrap:anywhere}
+#app .eg33-linked-letter,#app .eg33-owner{display:grid;place-items:center;flex:none;width:26px;min-height:26px;border-radius:9px;font-weight:800;font-size:13px;background:#e6efe9;color:#57736a}
+#app .eg33-owner:empty{visibility:hidden}
+#app .eg33-match-left.linked .eg33-linked-letter,#app .eg33-match-right.linked .eg33-owner{background:var(--link-color,#23856f);color:#fff}
+#app .eg33-match-left.active{outline:3px solid #3aaf90!important;outline-offset:2px}
+#app .eg33-match-left.right-answer{border:2px solid #48a975!important;background:#eaf9ed!important}
+#app .eg33-match-left.wrong-answer{border:2px solid #d18a65!important;background:#fff1e8!important}
+#app .eg33-row-tools{display:flex;justify-content:flex-start;gap:5px;padding-left:2px;flex-wrap:wrap}
+#app .eg33-row-tools button{font-size:12px!important;line-height:1.25!important;padding:4px 8px!important;min-height:27px!important;background:white!important;border:1px solid #cee1d5!important;color:#346754!important;border-radius:8px!important;box-shadow:none!important}
+#app .eg33-board .native-feedback{margin:2px 0 0!important;padding:5px 8px!important;font-size:12px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere}
+#app .eg33-match-img{display:block!important;width:110px!important;height:78px!important;object-fit:contain!important;max-width:44%!important;flex-shrink:0;border-radius:6px;background:#fff}
+@media(max-width:650px){#app .eg33-board{padding:9px;border-radius:12px}#app .eg33-col-labels,#app .eg33-pairs{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}#app .eg33-match-left,#app .eg33-match-right{min-height:56px!important;padding:7px 6px!important;gap:5px!important}#app .eg33-left-copy strong,#app .eg33-match-right strong{font-size:13px!important}#app .eg33-num,#app .eg33-letter{width:22px;height:22px;font-size:12px;border-radius:6px}#app .eg33-linked-letter,#app .eg33-owner{width:18px;min-height:20px;font-size:10px;border-radius:6px}#app .eg33-left-answer{font-size:11px!important}#app .eg33-match-img{width:54px!important;height:48px!important}#app .eg33-board-title strong{font-size:17px}#app .eg33-board-toolbar{font-size:12px}#app .eg33-audio{position:static!important}#app .eg33-row-tools button{font-size:11px!important;padding:4px 6px!important}}
+</style>
+
+<style id="eg34-voice-style">#app .eg34-settings{max-width:740px;margin:auto;padding:20px}#app .eg34-settings select,#app .eg34-settings input[type=range]{width:100%;margin:7px 0 12px}#app .eg34-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#app .eg34-mode{display:flex;flex-wrap:wrap;gap:6px 14px}#app .eg34-mode label{display:flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}#app .eg34-mode input{width:17px;min-width:17px;height:17px;margin:0}#app .eg34-status{font-size:13px;color:#366d5b}#app .eg34-controls button{min-height:34px}#app audio[hidden]{display:none!important}</style>
 </head><body><header><div class="top"><button class="brand" onclick="home()"><span class="brand-logo" aria-hidden="true">🌷</span><span class="brand-text"><strong>English Garden <b>5</b></strong><small>GLOBAL SUCCESS · LEARN &amp; GROW · V31</small></span></button><div class="spacer"></div><span class="eg19-profile" id="eg19-profile"></span><div class="top-actions"><button class="small secondary navBtn" data-nav="home" onclick="loginPage()">🎒 Học sinh</button><button class="small secondary navBtn" data-nav="results" onclick="results()">🏆 Kết quả</button><button class="small secondary navBtn" data-nav="voice" onclick="voicePage()" title="Chọn và nghe thử giọng đọc">🔊 Giọng đọc</button><button class="small secondary navBtn" data-nav="teacher" onclick="teacher()">👩‍🏫 Giáo viên</button></div></div></header><main id="app"></main><footer class="footer">🌷 English Garden 5 · Global Success · Learn &amp; Grow</footer><div id="toast" class="toast hide" role="status" aria-live="polite"></div><script src="01-data-01.js?v=30"></script>
 <script src="01-data-02.js?v=30"></script>
 <script src="02-data-03.js?v=30"></script>
@@ -596,4 +640,4 @@ body{background:linear-gradient(180deg,#e4f5ff,#f2fae7 420px,#f5faf2)!important;
 <script src="14-qa.js?v=30"></script>
 <script src="15-listening-v31.js?v=31"></script>
 <script src="16-listening-keys.js?v=32"></script>
-<script src="07-garden-app.js?v=32"></script></body></html>
+<script src="07-garden-app.js?v=32"></script><script src="17-listening-match.js?v=33"></script><script src="18-natural-voices.js?v=34"></script></body></html>
