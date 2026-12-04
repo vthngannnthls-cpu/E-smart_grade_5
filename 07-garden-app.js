@@ -957,7 +957,7 @@ window.EG5V24Audit=()=>({...EG5V22Audit(),version:'V24',windyNativeGroups:Native
 /* V25: unified exercise collection; original grading IDs remain unchanged. */
 const eg25Labels=g=>String(g.label||'Practice').replace(/\s+/g,' ').trim();
 const eg25Num=g=>nativeGroupsFor(g.col).findIndex(x=>x.id===g.id)+1;
-const eg25Kind=g=>{let s=eg25Labels(g).toLowerCase();return g.wb24Passage||/read.*(?:passage|text)|reading|read and answer/.test(s)?'reading':/listen/.test(s)?'listen':/reorder|arrange|write a question|correct the mistake|rewrite|sentence with/.test(s)?'writing':g.items.some(q=>q.img||q.wb24Pics)?'picture':'practice'};
+const eg25Kind=g=>{let s=eg25Labels(g).toLowerCase();return g.eg26Audio||/listen/.test(s)?'listen':g.wb24Passage||/read.*(?:passage|text)|reading|read and answer/.test(s)?'reading':/reorder|arrange|write a question|correct the mistake|rewrite|sentence with/.test(s)?'writing':g.items.some(q=>q.img||q.wb24Pics)?'picture':'practice'};
 const eg25Type={picture:['🖼️','Hình ảnh'],reading:['📖','Đọc hiểu'],writing:['✍️','Viết câu'],listen:['🎧','Luyện nghe'],practice:['🧩','Luyện tập']};
 const eg25Filters={};
 function eg25SetFilter(n,k){eg25Filters[n]=k;advExerciseList(n)}
@@ -1042,6 +1042,68 @@ const eg29PrevDraw=nativeDraw;nativeDraw=function(){const ret=eg29PrevDraw(),g=n
  return ret;
 };
 window.EG5V29Audit=()=>({...EG5V28Audit(),version:'V29',newSourceGroups29:NativeGroups.filter(g=>g.eg29Source).length,newSourceItems29:NativeGroups.filter(g=>g.eg29Source).reduce((s,g)=>s+g.items.length,0),newSourceKeys29:NativeGroups.filter(g=>g.eg29Source).reduce((s,g)=>s+g.items.filter(q=>q.answer!==undefined).length,0),pendingOriginalAudio29:NativeGroups.filter(g=>g.eg29NeedAudio).length});
+
+/* V30: discoverable Listening navigation and honest audio availability. */
+function eg30ListeningGroups(n){return nativeGroupsFor(Number(n)).filter(g=>g.eg26Audio||g.eg29NeedAudio||/\blisten(?:ing)?\b/i.test(g.label||''))}
+function eg30AudioCount(n){return eg30ListeningGroups(n).filter(g=>g.eg26Audio).length}
+const eg30OldTabs=eg19Tabs;
+eg19Tabs=function(n,t){return eg30OldTabs(n,t).replace('3. Luyện nghe','3. 🎧 Luyện nghe ('+eg30ListeningGroups(n).length+')')};
+const eg30PriorList=advExerciseList;
+advExerciseList=function(n){const ret=eg30PriorList(n),p=document.querySelector('.eg25-list-panel');if(p){const gs=eg30ListeningGroups(n),real=eg30AudioCount(n);p.querySelector('.eg25-list-title')?.insertAdjacentHTML('afterend',`<div class="eg30-listen-shortcut"><div><b>🎧 Bài nghe của Unit ${n}</b><small>${real} bài có audio gốc · ${gs.length-real} bài chưa có bản thu gốc</small></div><button class="primary small" onclick="advUnit(${n},'listening')">Mở Listening →</button></div>`)}return ret};
+const eg30PriorUnit=advUnit;
+advUnit=function(n,t='vocab'){if(t!=='listening')return eg30PriorUnit(n,t);n=Number(n);if(!unit(n))return;if(cloudURL&&!v16ProfileBound())return loginPage();g5Flush();stopSpeech();current=n;section='listening';advTabs[n]='listening';nativeState=null;quiz=null;matchState=null;const gs=eg30ListeningGroups(n),recorded=gs.filter(g=>g.eg26Audio),pending=gs.filter(g=>!g.eg26Audio);const card=g=>eg25Card(g).replace('<span class="eg25-type">','<span class="eg25-type">').replace(/(<span class="eg25-type">)[^<]*(<\/span>)/,`$1${g.eg26Audio?'🎧 Audio gốc':'⚠ Chưa có MP3'}$2`);return render(`${advHead(n,'listening')}<section class="panel eg30-list-panel"><div class="eg30-listen-head"><h2>🎧 Listening · Unit ${n}</h2><span class="pill">${recorded.length}/${gs.length} bài có audio gốc</span></div>${recorded.length?`<h3>Nghe audio gốc</h3><div class="original-list eg25-ex-list">${recorded.map(card).join('')}</div>`:'<p>Unit này chưa có bản thu gốc tương ứng.</p>'}${pending.length?`<h3>Bài nghe chưa có MP3 gốc</h3><p class="muted">Chỉ dùng giọng máy nếu có bài luyện thay thế; không chấm theo audio chưa xác minh.</p><div class="original-list eg25-ex-list">${pending.map(card).join('')}</div>`:''}<div class="eg30-listen-shortcut"><div><b>🔊 Luyện nghe từ vựng</b><small>Giọng đọc tổng hợp · tự chấm</small></div><button class="secondary small" onclick="g6Listening(${n})">Luyện nghe từ →</button></div><button class="secondary" onclick="advUnit(${n},'exercises')">Tất cả bài tập →</button></section>`)};
+const eg30PriorBack=nativeBack;
+nativeBack=function(g){if(g?.unit&&advTabs[g.unit]==='listening')return advUnit(g.unit,'listening');return eg30PriorBack(g)};
+const eg30PriorDraw=nativeDraw;
+nativeDraw=function(){const ret=eg30PriorDraw(),g=nativeState?.g,l=document.querySelector('.native-lesson');if(g&&l&&(g.eg26Audio||g.eg29NeedAudio)){let bar=l.querySelector('.eg26-listen-bar');if(bar){const a=bar.querySelector('audio');if(g.eg26Audio&&a){a.addEventListener('error',()=>{if(!bar.querySelector('.eg30-audio-error'))bar.insertAdjacentHTML('beforeend','<p class="eg30-audio-error" role="alert">Không tải được audio. Kiểm tra file MP3 đã được đưa lên GitHub cùng thư mục với index.html.</p>')});}l.querySelector('.wb24-lesson-header,.native-lesson-head')?.insertAdjacentHTML('beforeend',`<button class="secondary small" onclick="advUnit(${g.unit},'listening')">🎧 Danh sách nghe</button>`);}}return ret;};
+window.EG5V30Audit=()=>({...EG5V29Audit(),version:'V30',...DATA.eg30Audit,unitListening:Array.from({length:20},(_,i)=>({unit:i+1,groups:eg30ListeningGroups(i+1).length,recorded:eg30AudioCount(i+1)}))});
+
+/* V31: five self-marking listening categories for each Unit; distinguish supplied MP3s from authored recordings. */
+const eg31Kinds=[['choose','🎯','Nghe và chọn'],['match','🧩','Nghe và nối'],['tf','✓','Nghe đúng / sai'],['fill','✍️','Nghe điền từ'],['order','🔢','Nghe đánh số']];
+function eg31Groups(n){return eg30ListeningGroups(n).filter(g=>g.eg26Audio)}
+function eg31FullyKeyed(g){return g.items.length>0&&g.items.every(q=>q.answer!==undefined&&q.answer!==null)}
+function eg31Core(n){const gs=eg31Groups(n);return eg31Kinds.map(([k])=>gs.filter(g=>g.eg31Type===k&&eg31FullyKeyed(g)).sort((a,b)=>Number(!!a.eg31Synthetic)-Number(!!b.eg31Synthetic))[0]).filter(Boolean)}
+eg30AudioCount=function(n){return eg31Groups(n).filter(g=>!g.eg31Synthetic).length};
+function eg31Card(g,kind,idx){const v=nativeEntry(g.id),done=g6Count(g,v),N=g.items.length;return `<button class="eg31-card" onclick="nativeOpen(${js(g.id)})"><div class="eg31-card-top"><span class="eg31-kind-icon">${kind?.[1]||'🎧'}</span><span class="eg31-track ${g.eg31Synthetic?'made':'original'}">${g.eg31Synthetic?'Giọng máy':'Audio gốc'}</span></div><small>${idx?'Bài nghe '+idx:'Bài nghe mở rộng'} · ${e(kind?.[2]||'Listening')}</small><strong>${e(eg25Labels(g))}</strong><span class="eg31-card-foot"><span>${N} câu</span><span>${v?.submitted?'✓ Đã nộp':done?done+'/'+N+' đã làm':'Bắt đầu →'}</span></span>${bar(Math.floor(done*100/Math.max(1,N)))}${!eg31FullyKeyed(g)?'<span class="eg31-pending">Có câu cần GV nhận xét</span>':''}</button>`}
+const eg31OldUnit=advUnit;advUnit=function(n,t='vocab'){if(t!=='listening')return eg31OldUnit(n,t);n=Number(n);if(!unit(n))return;if(cloudURL&&!v16ProfileBound())return loginPage();g5Flush();stopSpeech();current=n;section='listening';advTabs[n]='listening';nativeState=null;quiz=null;matchState=null;const gs=eg31Groups(n),core=eg31Core(n),ids=new Set(core.map(g=>g.id)),extra=gs.filter(g=>!ids.has(g.id));const getKind=g=>eg31Kinds.find(x=>x[0]===g.eg31Type);return render(`${advHead(n,'listening')}<section class="panel eg30-list-panel eg31-panel"><div class="eg30-listen-head"><div><h2>🎧 Listening · Unit ${n}</h2><p class="muted">5 dạng luyện nghe · Nghe, trả lời và tự kiểm tra</p></div><span class="pill">${gs.length} bài có audio</span></div><div class="eg31-grid">${core.map((g,i)=>eg31Card(g,getKind(g),i+1)).join('')}</div>${extra.length?`<h3 class="eg31-extra-title">🎵 Bài nghe mở rộng (${extra.length})</h3><div class="eg31-grid">${extra.map(g=>eg31Card(g,getKind(g),0)).join('')}</div>`:''}<div class="eg31-note">🎧 Audio gốc: bản thu đã có. · Giọng máy: bài luyện biên soạn thêm hoặc phục dựng khi thiếu bản thu. Em có thể điều chỉnh tốc độ và nghe lại.</div></section>`)};
+const eg31OldList=advExerciseList;advExerciseList=function(n){const ret=eg31OldList(n);const h=document.querySelector('.eg30-listen-shortcut small');if(h)h.textContent=eg31Groups(n).length+' bài nghe · '+eg30AudioCount(n)+' audio gốc · '+(eg31Groups(n).length-eg30AudioCount(n))+' giọng máy';return ret};
+const eg31OldDraw=nativeDraw;nativeDraw=function(){const g=nativeState?.g,old=advHead;if(g?.eg26Audio&&g.unit){advHead=function(n,t){return old(n,t==='exercises'?'listening':t)}}let ret;try{ret=eg31OldDraw()}finally{advHead=old}if(!g?.eg26Audio)return ret;let l=document.querySelector('.native-lesson'),a=l?.querySelector('.eg26-listen-bar');if(a){a.classList.add('eg31-player');const b=a.querySelector('b');if(b)b.textContent=g.eg31Synthetic?'🎧 Nghe bản luyện tập · Giọng máy':'🎧 Nghe bản thu gốc';const hint=a.querySelector('small');if(hint){if(g.eg31Synthetic)hint.textContent=g.eg28AudioGuide||'Bản luyện tập được biên soạn mới.';if(!eg31FullyKeyed(g))hint.textContent+=' Một số câu chưa xác minh đáp án sẽ được lưu để giáo viên nhận xét.';}}
+ if(l){const btn=l.querySelector('.wb24-lesson-header > button');if(btn){btn.textContent='← Danh sách nghe';btn.onclick=()=>advUnit(g.unit,'listening')};const row=l.querySelector('.native-submit .row');if(row){const list=eg31Groups(g.unit),i=list.findIndex(x=>x.id===g.id);const prev=row.querySelector('button:first-child'),next=row.querySelector('button:last-child');if(prev&&prev.textContent.includes('Bài trước')){if(i>0)prev.onclick=()=>nativeOpen(list[i-1].id);else prev.remove()};if(next&&next.textContent.includes('Bài tiếp theo')){if(i>=0&&i<list.length-1)next.onclick=()=>nativeOpen(list[i+1].id);else next.remove()}}}
+ return ret};
+window.EG5V31Audit=()=>({version:'V31',groups:NativeGroups.length,items:NativeGroups.reduce((s,g)=>s+g.items.length,0),recorded:NativeGroups.filter(g=>g.eg26Audio&&!g.eg31Synthetic).length,synthetic:NativeGroups.filter(g=>g.eg31Synthetic).length,unitListening:Array.from({length:20},(_,i)=>({unit:i+1,core:eg31Core(i+1).length,total:eg31Groups(i+1).length,original:eg30AudioCount(i+1),synthetic:eg31Groups(i+1).filter(g=>g.eg31Synthetic).length,fullyKeyed:eg31Groups(i+1).filter(eg31FullyKeyed).length}))});
+
+/* V32: show feedback and clear checking controls for all audio exercises. */
+const eg32PrevFeedback=nativeFeedback;
+nativeFeedback=function(i){
+ const st=nativeState,q=st?.g.items[i],r=st?.feedback[i];
+ if(!st?.g.eg26Audio||!r||r.ok!==true)return eg32PrevFeedback(i);
+ const a=r.answer??q.answer, key=Array.isArray(a)?a[0]:a;
+ if(key===undefined||key===null)return eg32PrevFeedback(i);
+ return `<div class="native-feedback good">✓ Chính xác!<div class="eg32-correct-key">Đáp án: ${e(key)}</div></div>`;
+};
+const eg32PrevSummary=nativeRefreshSummary;
+nativeRefreshSummary=function(){
+ const st=nativeState,el=$('native-summary');
+ if(!st?.g.eg26Audio||!el)return eg32PrevSummary();
+ const n=st.g.items.length,done=g6Count(st.g,st),checked=Object.values(st.feedback).filter(r=>r?.ok===true||r?.ok===false).length,score=Object.values(st.feedback).filter(r=>r?.ok===true).length;
+ if(st.submitted){el.innerHTML=`<b>✓ Đã kiểm tra và lưu điểm: ${score}/${n} câu đúng (${Math.round(100*score/Math.max(1,n))}%).</b><small> Đáp án chuẩn hiện dưới từng câu.</small>`;}
+ else if(checked){el.innerHTML=`<b>Đã kiểm tra ${checked}/${n} câu · Đúng ${score}/${checked}</b><small> · Làm hết bài rồi bấm Kiểm tra &amp; lưu điểm.</small>`;}
+ else{el.textContent=`Đã làm ${done}/${n} câu. Kiểm tra từng câu hoặc kiểm tra cả bài; đáp án chỉ hiện sau khi kiểm tra.`;}
+};
+const eg32PrevCheck=nativeCheckOne;
+nativeCheckOne=function(i){const r=eg32PrevCheck(i);if(nativeState?.g.eg26Audio)nativeRefreshSummary();return r;};
+function eg32CheckListening(){const st=nativeState;if(!st?.g.eg26Audio)return nativeSubmit();
+ if(st.submitted){if(!st.g.eg32KeyRevision)return toast('Bài nghe đã được kiểm tra và lưu điểm. Em có thể làm lại.');if(!confirm('Kiểm tra lại bài này bằng đáp án đã cập nhật?'))return;st.submitted=false;}
+ return nativeSubmit();
+}
+const eg32PrevDraw=nativeDraw;
+nativeDraw=function(){const ret=eg32PrevDraw(),g=nativeState?.g;if(!g?.eg26Audio)return ret;
+ const lesson=document.querySelector('.native-lesson');if(!lesson)return ret;
+ const hint=lesson.querySelector('.eg26-listen-bar small');if(hint){if(g.items.some(q=>q.eg26ListenWrite&&String(q.text).match(/_{2,}/g)?.length>1)&&!hint.textContent.includes('dấu /'))hint.textContent+=' Nếu có nhiều chỗ trống, nhập các từ/cụm từ theo thứ tự, cách nhau bằng dấu /.';hint.textContent+=' Tất cả câu có đáp án tự chấm; đáp án hiện sau khi kiểm tra.';}
+ const b=lesson.querySelector('button[onclick="nativeSubmit()"]');if(b){b.textContent='✓ Kiểm tra & lưu điểm';b.onclick=eg32CheckListening;}
+ nativeRefreshSummary();return ret;
+};
+window.EG5V32Audit=()=>({...EG5V31Audit(),version:'V32',listeningItems:NativeGroups.filter(g=>g.eg26Audio).reduce((s,g)=>s+g.items.length,0),listeningPending:NativeGroups.filter(g=>g.eg26Audio).flatMap(g=>g.items).filter(q=>q.answer===undefined||q.answer===null||q.answer==='').length});
 
  home();
  if(cloudURL)flushCloud();
